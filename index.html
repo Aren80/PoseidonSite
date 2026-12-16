@@ -491,7 +491,7 @@
 <header>
   <a class="logo" href="#ana" data-go="0">
     <img src="favicon.ico" alt="">
-    POSEIDON <small>v1.60.3</small>
+    POSEIDON <small>v1.60.5</small>
   </a>
   <nav id="topnav">
     <button data-go="1">Botlar</button>
@@ -562,7 +562,7 @@
     </div>
     <div class="bots">
       <article class="bot fi">
-        <div class="scene sc-fish"><span class="live">● CANLI <b>v1.60.3</b></span></div>
+        <div class="scene sc-fish"><span class="live">● CANLI <b>v1.60.5</b></span></div>
         <span class="st ok"><i></i>Yayında</span><span class="no">01</span>
         <div class="info">
           <span class="n">Bugün kullanabilirsiniz</span>
@@ -696,13 +696,13 @@
         <h2 class="rv">Çalışırken<br><em>izle.</em></h2>
         <p class="lead rv">Kurmadan önce botun oyunda nasıl çalıştığını görün: yem, olta, minigame ve sonuç, baştan sona.</p>
         <div class="ctas rv d3">
-          <a class="cta line" href="https://www.youtube.com/watch?v=Df4wTTm9hTU" target="_blank" rel="noopener">
+          <a class="cta line" href="https://www.youtube.com/watch?v=2oSdXIgB3xc" target="_blank" rel="noopener">
             <svg viewBox="0 0 20 20" fill="currentColor"><path d="M19 6.2a2.5 2.5 0 0 0-1.8-1.8C15.7 4 10 4 10 4s-5.7 0-7.2.4A2.5 2.5 0 0 0 1 6.2 26 26 0 0 0 .6 10 26 26 0 0 0 1 13.8a2.5 2.5 0 0 0 1.8 1.8C4.3 16 10 16 10 16s5.7 0 7.2-.4a2.5 2.5 0 0 0 1.8-1.8 26 26 0 0 0 .4-3.8 26 26 0 0 0-.4-3.8zM8 12.5v-5L12.5 10z"/></svg>YouTube'da aç</a>
         </div>
         <p class="vnote rv d4">Videomuzdan geldiyseniz Telegram'dan yazın: <a href="https://t.me/PoseidonBalik">1 gün ücretsiz deneme</a>.</p>
       </div>
-      <button class="player rv d2" id="player" data-id="Df4wTTm9hTU" aria-label="Poseidon tanıtım videosunu oynat">
-        <img src="https://i.ytimg.com/vi/Df4wTTm9hTU/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/Df4wTTm9hTU/hqdefault.jpg'" alt="">
+      <button class="player rv d2" id="player" data-id="2oSdXIgB3xc" aria-label="Poseidon tanıtım videosunu oynat">
+        <img src="https://i.ytimg.com/vi/2oSdXIgB3xc/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/2oSdXIgB3xc/hqdefault.jpg'" alt="">
         <span class="pbtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
         <span class="vt">Poseidon tanıtım videosu</span>
       </button>
@@ -1116,26 +1116,26 @@ const KEY_API = 'https://poseidon-license-api.poseidon-backend.workers.dev/v1/li
   const hitsEl = [...document.querySelectorAll('#hits i')];
   const msg = document.getElementById('g-msg'), btn = document.getElementById('g-btn');
   const score = {you:[0,0], bot:[0,0]};
-  let f = {x:C*0.6, y:C*0.7, a:Math.random()*6.28, v:5}, hits = 0, bot = false, wait = 0, rip = [], t = 0;
+  let f = {x:C*0.6, y:C*0.7, a:Math.random()*6.28, v:2.2}, hits = 0, bot = false, wait = 0, rip = [], t = 0, last = 0, turn = 0;
   const render = () => { document.getElementById('g-you').textContent = score.you.join(' / '); document.getElementById('g-bot').textContent = score.bot.join(' / '); hitsEl.forEach((h,k) => h.classList.toggle('on', k < hits)); };
   const inRing = () => Math.hypot(f.x-C, f.y-C) < R;
   const shot = (px, py, who) => {
     const s = score[who]; s[1]++;
     const onFish = Math.hypot(px-f.x, py-f.y) < 56;
     rip.push({x:px, y:py, r:6, ok:onFish && inRing()});
-    if (onFish && inRing()) { if (++hits >= 3) { s[0]++; hits = 0; msg.textContent = who === 'bot' ? 'Poseidon bir balık tuttu.' : 'Tuttun!'; const a = Math.random()*6.28; f.x = C + Math.cos(a)*W*.32; f.y = C + Math.sin(a)*W*.32; f.v += .15; } }
+    if (onFish && inRing()) { if (++hits >= 3) { s[0]++; hits = 0; msg.textContent = who === 'bot' ? 'Poseidon bir balık tuttu.' : 'Tuttun!'; const a = Math.random()*6.28; f.x = C + Math.cos(a)*W*.32; f.y = C + Math.sin(a)*W*.32; f.v = Math.min(f.v + .1, 3.5); } }
     else if (who === 'you') msg.textContent = onFish ? 'Halkanın dışında, sayılmadı.' : 'Iska.';
     render();
   };
   cv.addEventListener('pointerdown', e => { if (bot) return; const b = cv.getBoundingClientRect(), k = W/b.width; shot((e.clientX-b.left)*k, (e.clientY-b.top)*k, 'you'); });
   btn.onclick = () => { bot = !bot; hits = 0; render(); btn.textContent = bot ? 'Ben oynayayım' : 'Botu izle'; msg.textContent = bot ? 'Poseidon oynuyor…' : 'Balığa tıkla: halkanın içindeyken sayılır.'; };
-  const loop = () => {
-    t++;
+  const loop = now => {
+    const k = last ? Math.min((now - last) / 16.67, 3) : 1; last = now; t += k;
     if (document.querySelector('#dene.act')) {
-      f.a += (Math.random()-.5)*.35; f.x += Math.cos(f.a)*f.v; f.y += Math.sin(f.a)*f.v;
+      turn = turn*.95 + (Math.random()-.5)*.02; f.a += turn*k; f.x += Math.cos(f.a)*f.v*k; f.y += Math.sin(f.a)*f.v*k;
       const d = Math.hypot(f.x-C, f.y-C), lim = W/2 - 60;
       if (d > lim) { f.a = Math.atan2(C-f.y, C-f.x) + (Math.random()-.5); f.x = C + (f.x-C)*lim/d; f.y = C + (f.y-C)*lim/d; }
-      if (bot) { if (inRing()) { if (--wait <= 0) { shot(f.x+(Math.random()-.5)*14, f.y+(Math.random()-.5)*14, 'bot'); wait = 9 + Math.random()*10|0; } } else wait = 6; }
+      if (bot) { if (inRing()) { if ((wait -= k) <= 0) { shot(f.x+(Math.random()-.5)*14, f.y+(Math.random()-.5)*14, 'bot'); wait = 9 + Math.random()*10|0; } } else wait = 6; }
       const g = cx.createRadialGradient(C, C*0.7, 40, C, C, W*0.7); g.addColorStop(0,'#1b7f99'); g.addColorStop(1,'#03141d');
       cx.fillStyle = g; cx.fillRect(0,0,W,W);
       cx.globalAlpha = .07; cx.strokeStyle = '#bfefff'; cx.lineWidth = 2;
@@ -1144,17 +1144,17 @@ const KEY_API = 'https://poseidon-license-api.poseidon-backend.workers.dev/v1/li
       const on = inRing();
       cx.save(); cx.shadowColor = on ? '#f4b942' : 'transparent'; cx.shadowBlur = on ? 40 : 0;
       cx.beginPath(); cx.arc(C, C, R, 0, 7); cx.lineWidth = 7; cx.strokeStyle = on ? '#f4b942' : '#ffffff70'; cx.stroke(); cx.restore();
-      rip = rip.filter(r => (r.r += 3.5) < 70);
+      rip = rip.filter(r => (r.r += 3.5*k) < 70);
       rip.forEach(r => { cx.globalAlpha = 1 - r.r/70; cx.beginPath(); cx.arc(r.x, r.y, r.r, 0, 7); cx.strokeStyle = r.ok ? '#f4b942' : '#fff'; cx.lineWidth = 3; cx.stroke(); cx.globalAlpha = 1; });
       cx.save(); cx.translate(f.x, f.y); cx.rotate(f.a); cx.fillStyle = '#020a0e';
-      const wig = Math.sin(t*0.4)*5;
+      const wig = Math.sin(t*0.18)*5;
       cx.beginPath(); cx.ellipse(0, 0, 36, 14, 0, 0, 7); cx.fill();
       cx.beginPath(); cx.moveTo(-30, 0); cx.lineTo(-54, -15 + wig); cx.lineTo(-54, 15 + wig); cx.fill();
       cx.restore();
     }
     requestAnimationFrame(loop);
   };
-  render(); loop();
+  render(); requestAnimationFrame(loop);
 })();
 </script>
 <script>
