@@ -259,6 +259,9 @@
 
   /* ================= 3 · ÖZELLİKLER ================= */
   .feat-wrap{display:block}
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .why-grid .f{padding:16px 18px}
+  .why-note{margin-top:22px;font-size:13px;color:var(--dim)}
   .feat-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:28px}
   .feat-head .lead{margin:0 0 8px}
   .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -445,8 +448,9 @@
     .hero .shade{background:linear-gradient(0deg,#02080c 10%,#02080ccc 50%,#02080c40)}
     .strip{position:static;grid-template-columns:1fr 1fr;justify-content:start;gap:18px;margin-top:34px}
     .hero h1 .l > span{transform:none;opacity:1}
-    .bots,.feat-grid,.plans,.how,.shots,.faq,.play,.vid-wrap{grid-template-columns:1fr;height:auto}
+    .bots,.feat-grid,.why-grid,.plans,.how,.shots,.faq,.play,.vid-wrap{grid-template-columns:1fr;height:auto}
     .feat-wrap{grid-template-columns:1fr}
+    #fark .feat-head{flex-direction:column;align-items:flex-start;gap:6px}
     .bot{min-height:360px}
     .bots-head{display:block}
     .stage{height:56vw}
@@ -481,12 +485,13 @@
   <nav id="topnav">
     <button data-go="1">Botlar</button>
     <button data-go="2">Özellikler</button>
-    <button data-go="3">Görüntüler</button>
-    <button data-go="4">Video</button>
-    <button data-go="5">Okey</button>
-    <button data-go="6">Fiyatlar</button>
-    <button data-go="7">Nasıl alınır</button>
-    <button data-go="8">SSS</button>
+    <button data-go="3">Farkımız</button>
+    <button data-go="4">Görüntüler</button>
+    <button data-go="5">Video</button>
+    <button data-go="6">Okey</button>
+    <button data-go="7">Fiyatlar</button>
+    <button data-go="8">Nasıl alınır</button>
+    <button data-go="9">SSS</button>
   </nav>
   <button class="dl-btn" data-dl><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3v10M6 9l4 4 4-4M4 17h12"/></svg>İndir</button>
   <a class="buy" href="https://www.shopier.com/Poseidonbalik">Satın al</a>
@@ -516,7 +521,7 @@
     <canvas id="sea"></canvas>
     <div class="shade"></div>
     <div class="copy">
-      <div class="eyebrow rv">Metin2 TR · Balık botu</div>
+      <div class="eyebrow rv">Metin2 TR · Orijinal Poseidon balık botu</div>
       <h1><span class="l"><span>Oltayı</span></span><span class="l"><span class="g">POSEIDON</span></span><span class="l"><span>tutsun.</span></span></h1>
       <p class="lead rv d2">Yemi takar, oltayı atar, balığı tutar. Oyunun belleğine dokunmaz; ekrana bakıp fare ve klavye ile, bir oyuncu gibi çalışır.</p>
       <div class="ctas rv d3">
@@ -660,9 +665,28 @@
     </div>
   </section>
 
-  <!-- ================= 4 · GÖRÜNTÜLER ================= -->
-  <section class="panel" id="goruntuler">
+  <!-- ================= 4 · FARKIMIZ ================= -->
+  <section class="panel" id="fark">
     <div class="bgnum">04</div>
+    <div class="feat-wrap">
+      <div class="feat-head">
+        <div><div class="eyebrow rv">Neden Poseidon · Orijinali</div><h2 class="rv">Benzeri çok.<br><em>Orijinali bir.</em></h2></div>
+        <p class="lead rv">Poseidon'u kendi ekibimiz yazıyor ve sürekli güncelliyor. Farkımız şunlar:</p>
+      </div>
+      <div class="why-grid">
+        <div class="f rv d1"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2l7 3v5c0 4-3 7-7 8-4-1-7-4-7-8V5z"/><path d="M7 10l2 2 4-4"/></svg><div><b>Oyuna dokunmaz</b><span>Sürücü kurmaz, oyunun belleğini okumaz ya da değiştirmez, hasar hilesi ve exploit içermez. Ekrana bakıp fare ve klavye ile, bir oyuncu gibi çalışır.</span></div></div>
+        <div class="f rv d1"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h14v9H8l-4 3v-3H3z"/></svg><div><b>Yapay zekâ ile sohbet</b><span>Oyunda size yazanlara kısa, doğal cevaplar verir; gelen mesajları Telegram'a iletir.</span></div></div>
+        <div class="f rv d2"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="6" height="8" rx="1"/><rect x="11" y="3" width="6" height="8" rx="1"/><path d="M5 15h10"/></svg><div><b>Ücretsiz Okey çözücü</b><span>Yılbaşı etkinliğinde en iyi hamleyi ve Altın sandık şansını söyler. Key gerekmez.</span></div></div>
+        <div class="f rv d2"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="9" width="12" height="8" rx="1.5"/><path d="M7 9V6a3 3 0 0 1 6 0v3"/></svg><div><b>Kopyalanamaz lisans</b><span>Key yalnızca sizin bilgisayarlarınızda çalışır; kopyalanan bilgisayar aynı hakkı paylaşamaz. Güncellemeler imzalıdır.</span></div></div>
+        <div class="f rv d2"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h14M3 10h14M3 14h9"/></svg><div><b>Tek key, çok bot</b><span>Balık, Enerji parçası ve Kostüm efsun aynı programda. Yeni botlar çıktıkça key'inize eklenir.</span></div></div>
+      </div>
+      <p class="why-note rv d3">Sorunuz mu var? Telegram'da <a href="https://t.me/PoseidonDestekBot" style="color:var(--gold)">@PoseidonDestekBot</a> 7/24 cevap verir.</p>
+    </div>
+  </section>
+
+  <!-- ================= 5 · GÖRÜNTÜLER ================= -->
+  <section class="panel" id="goruntuler">
+    <div class="bgnum">05</div>
     <div class="eyebrow rv">Görüntüler</div>
     <h2 class="rv">Programdan <em>kareler.</em></h2>
     <div class="shots rv d2">
@@ -673,7 +697,7 @@
 
   <!-- ================= 5 · VİDEO ================= -->
   <section class="panel" id="video">
-    <div class="bgnum">05</div>
+    <div class="bgnum">06</div>
     <div class="vid-wrap">
       <div>
         <div class="eyebrow rv">Video</div>
@@ -696,7 +720,7 @@
   <!-- OKEY:BAŞLA -->
   <!-- ================= OKEY ÇÖZÜCÜ ================= -->
   <section class="panel" id="okey">
-    <div class="bgnum">06</div>
+    <div class="bgnum">07</div>
     <div class="ok">
       <div>
         <div class="eyebrow rv">Okey çözücü · Yılbaşı etkinliği</div>
@@ -731,7 +755,7 @@
   <!-- OKEY:BİT -->
   <!-- ================= 6 · FİYATLAR ================= -->
   <section class="panel" id="fiyatlar">
-    <div class="bgnum">07</div>
+    <div class="bgnum">08</div>
     <div class="eyebrow rv">Fiyatlar · kısa süreliğine kampanya</div>
     <h2 class="rv">Paketini <em>seç.</em></h2>
     <div class="plans">
@@ -770,7 +794,7 @@
 
   <!-- ================= 7 · NASIL ================= -->
   <section class="panel" id="nasil">
-    <div class="bgnum">08</div>
+    <div class="bgnum">09</div>
     <div class="eyebrow rv">Nasıl alınır</div>
     <h2 class="rv">Dört adımda<br><em>balıkta.</em></h2>
     <div class="how">
@@ -787,7 +811,7 @@
 
   <!-- ================= 8 · SSS ================= -->
   <section class="panel" id="sss">
-    <div class="bgnum">09</div>
+    <div class="bgnum">10</div>
     <div class="eyebrow rv">SSS</div>
     <h2 class="rv">Aklına <em>takılan.</em></h2>
     <div class="faq rv d2">
