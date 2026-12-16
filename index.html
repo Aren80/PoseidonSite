@@ -304,21 +304,6 @@
   .vnote{margin-top:22px;font-size:14px;color:var(--mute)}
   .vnote a{color:var(--gold);font-weight:700}
 
-  /* ================= DENE ================= */
-  .play{display:grid;grid-template-columns:1fr auto;gap:6vw;align-items:center}
-  .score{display:flex;gap:16px;margin-top:34px}
-  .score div{padding:18px 24px;border-radius:18px;background:#ffffff06;border:1px solid #ffffff12;min-width:170px}
-  .score small{font:500 11.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
-  .score b{display:block;font:900 46px/1.1 var(--disp);font-variant-numeric:tabular-nums}
-  .score .p b{color:var(--gold);text-shadow:0 0 30px var(--gold-glow)}
-  .hits{display:flex;gap:6px;margin:22px 0 8px}
-  .hits i{width:44px;height:6px;border-radius:3px;background:#ffffff14;transition:background .2s,box-shadow .2s}
-  .hits i.on{background:var(--gold);box-shadow:0 0 14px var(--gold)}
-  .gmsg{color:var(--dim);min-height:26px}
-  .pond{width:min(56vh,520px);aspect-ratio:1;border-radius:50%;overflow:hidden;position:relative;
-    box-shadow:0 0 0 1px #f4b94240,0 0 0 14px #ffffff05,0 0 0 15px #ffffff10,0 40px 120px #000,0 0 120px #1e8fb033}
-  .pond canvas{display:block;width:100%;height:100%;cursor:crosshair}
-
   /* ================= 6 · FİYATLAR ================= */
   .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px;align-items:center}
   .plan{position:relative;border-radius:24px;padding:30px;background:linear-gradient(180deg,#0a2331,#051720);border:1px solid var(--edge)}
@@ -498,11 +483,10 @@
     <button data-go="2">Özellikler</button>
     <button data-go="3">Görüntüler</button>
     <button data-go="4">Video</button>
-    <button data-go="5">Dene</button>
-    <button data-go="6">Okey</button>
-    <button data-go="7">Fiyatlar</button>
-    <button data-go="8">Nasıl alınır</button>
-    <button data-go="9">SSS</button>
+    <button data-go="5">Okey</button>
+    <button data-go="6">Fiyatlar</button>
+    <button data-go="7">Nasıl alınır</button>
+    <button data-go="8">SSS</button>
   </nav>
   <button class="dl-btn" data-dl><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3v10M6 9l4 4 4-4M4 17h12"/></svg>İndir</button>
   <a class="buy" href="https://www.shopier.com/Poseidonbalik">Satın al</a>
@@ -709,30 +693,10 @@
     </div>
   </section>
 
-  <!-- ================= 6 · DENE ================= -->
-  <section class="panel" id="dene">
-    <div class="bgnum">06</div>
-    <div class="play">
-      <div>
-        <div class="eyebrow rv">Kendin dene</div>
-        <h2 class="rv">Sen kaç<br>balık <em>tutarsın?</em></h2>
-        <p class="lead rv">Balık halkanın içindeyken üstüne tıkla; 3 isabet bir balık eder. Sonra “Botu izle”ye bas, farkı gör.</p>
-        <div class="score rv d2">
-          <div><small>Sen</small><b id="g-you">0 / 0</b></div>
-          <div class="p"><small>POSEIDON</small><b id="g-bot">0 / 0</b></div>
-        </div>
-        <div class="hits rv d3" id="hits"><i></i><i></i><i></i></div>
-        <p class="gmsg rv d3" id="g-msg">Balığa tıkla: halkanın içindeyken sayılır.</p>
-        <button class="cta gold rv d4" id="g-btn" style="margin-top:16px">Botu izle</button>
-      </div>
-      <div class="pond rv d2"><canvas id="cv" width="900" height="900"></canvas></div>
-    </div>
-  </section>
-
   <!-- OKEY:BAŞLA -->
   <!-- ================= OKEY ÇÖZÜCÜ ================= -->
   <section class="panel" id="okey">
-    <div class="bgnum">07</div>
+    <div class="bgnum">06</div>
     <div class="ok">
       <div>
         <div class="eyebrow rv">Okey çözücü · Yılbaşı etkinliği</div>
@@ -767,7 +731,7 @@
   <!-- OKEY:BİT -->
   <!-- ================= 6 · FİYATLAR ================= -->
   <section class="panel" id="fiyatlar">
-    <div class="bgnum">08</div>
+    <div class="bgnum">07</div>
     <div class="eyebrow rv">Fiyatlar · kısa süreliğine kampanya</div>
     <h2 class="rv">Paketini <em>seç.</em></h2>
     <div class="plans">
@@ -806,7 +770,7 @@
 
   <!-- ================= 7 · NASIL ================= -->
   <section class="panel" id="nasil">
-    <div class="bgnum">09</div>
+    <div class="bgnum">08</div>
     <div class="eyebrow rv">Nasıl alınır</div>
     <h2 class="rv">Dört adımda<br><em>balıkta.</em></h2>
     <div class="how">
@@ -823,7 +787,7 @@
 
   <!-- ================= 8 · SSS ================= -->
   <section class="panel" id="sss">
-    <div class="bgnum">10</div>
+    <div class="bgnum">09</div>
     <div class="eyebrow rv">SSS</div>
     <h2 class="rv">Aklına <em>takılan.</em></h2>
     <div class="faq rv d2">
@@ -1107,54 +1071,6 @@ const KEY_API = 'https://poseidon-license-api.poseidon-backend.workers.dev/v1/li
   };
   qa.forEach(([q,,w], k) => { const li = document.createElement('li'), b = document.createElement('button'); b.textContent = q; if (w) b.className = 'w'; b.onclick = () => open(k); li.appendChild(b); ul.appendChild(li); });
   open(0);
-})();
-
-/* ================= MİNİ OYUN ================= */
-(() => {
-  const cv = document.getElementById('cv'), cx = cv.getContext('2d');
-  const W = cv.width, R = W*0.2, C = W/2;
-  const hitsEl = [...document.querySelectorAll('#hits i')];
-  const msg = document.getElementById('g-msg'), btn = document.getElementById('g-btn');
-  const score = {you:[0,0], bot:[0,0]};
-  let f = {x:C*0.6, y:C*0.7, a:Math.random()*6.28, v:2.2}, hits = 0, bot = false, wait = 0, rip = [], t = 0, last = 0, turn = 0;
-  const render = () => { document.getElementById('g-you').textContent = score.you.join(' / '); document.getElementById('g-bot').textContent = score.bot.join(' / '); hitsEl.forEach((h,k) => h.classList.toggle('on', k < hits)); };
-  const inRing = () => Math.hypot(f.x-C, f.y-C) < R;
-  const shot = (px, py, who) => {
-    const s = score[who]; s[1]++;
-    const onFish = Math.hypot(px-f.x, py-f.y) < 56;
-    rip.push({x:px, y:py, r:6, ok:onFish && inRing()});
-    if (onFish && inRing()) { if (++hits >= 3) { s[0]++; hits = 0; msg.textContent = who === 'bot' ? 'Poseidon bir balık tuttu.' : 'Tuttun!'; const a = Math.random()*6.28; f.x = C + Math.cos(a)*W*.32; f.y = C + Math.sin(a)*W*.32; f.v = Math.min(f.v + .1, 3.5); } }
-    else if (who === 'you') msg.textContent = onFish ? 'Halkanın dışında, sayılmadı.' : 'Iska.';
-    render();
-  };
-  cv.addEventListener('pointerdown', e => { if (bot) return; const b = cv.getBoundingClientRect(), k = W/b.width; shot((e.clientX-b.left)*k, (e.clientY-b.top)*k, 'you'); });
-  btn.onclick = () => { bot = !bot; hits = 0; render(); btn.textContent = bot ? 'Ben oynayayım' : 'Botu izle'; msg.textContent = bot ? 'Poseidon oynuyor…' : 'Balığa tıkla: halkanın içindeyken sayılır.'; };
-  const loop = now => {
-    const k = last ? Math.min((now - last) / 16.67, 3) : 1; last = now; t += k;
-    if (document.querySelector('#dene.act')) {
-      turn = turn*.95 + (Math.random()-.5)*.02; f.a += turn*k; f.x += Math.cos(f.a)*f.v*k; f.y += Math.sin(f.a)*f.v*k;
-      const d = Math.hypot(f.x-C, f.y-C), lim = W/2 - 60;
-      if (d > lim) { f.a = Math.atan2(C-f.y, C-f.x) + (Math.random()-.5); f.x = C + (f.x-C)*lim/d; f.y = C + (f.y-C)*lim/d; }
-      if (bot) { if (inRing()) { if ((wait -= k) <= 0) { shot(f.x+(Math.random()-.5)*14, f.y+(Math.random()-.5)*14, 'bot'); wait = 9 + Math.random()*10|0; } } else wait = 6; }
-      const g = cx.createRadialGradient(C, C*0.7, 40, C, C, W*0.7); g.addColorStop(0,'#1b7f99'); g.addColorStop(1,'#03141d');
-      cx.fillStyle = g; cx.fillRect(0,0,W,W);
-      cx.globalAlpha = .07; cx.strokeStyle = '#bfefff'; cx.lineWidth = 2;
-      for (let k = 0; k < 9; k++) { cx.beginPath(); for (let xx = 0; xx <= W; xx += 30) { const yy = 70 + k*95 + Math.sin(xx*0.012 + t*0.03 + k)*10; xx ? cx.lineTo(xx, yy) : cx.moveTo(xx, yy); } cx.stroke(); }
-      cx.globalAlpha = 1;
-      const on = inRing();
-      cx.save(); cx.shadowColor = on ? '#f4b942' : 'transparent'; cx.shadowBlur = on ? 40 : 0;
-      cx.beginPath(); cx.arc(C, C, R, 0, 7); cx.lineWidth = 7; cx.strokeStyle = on ? '#f4b942' : '#ffffff70'; cx.stroke(); cx.restore();
-      rip = rip.filter(r => (r.r += 3.5*k) < 70);
-      rip.forEach(r => { cx.globalAlpha = 1 - r.r/70; cx.beginPath(); cx.arc(r.x, r.y, r.r, 0, 7); cx.strokeStyle = r.ok ? '#f4b942' : '#fff'; cx.lineWidth = 3; cx.stroke(); cx.globalAlpha = 1; });
-      cx.save(); cx.translate(f.x, f.y); cx.rotate(f.a); cx.fillStyle = '#020a0e';
-      const wig = Math.sin(t*0.18)*5;
-      cx.beginPath(); cx.ellipse(0, 0, 36, 14, 0, 0, 7); cx.fill();
-      cx.beginPath(); cx.moveTo(-30, 0); cx.lineTo(-54, -15 + wig); cx.lineTo(-54, 15 + wig); cx.fill();
-      cx.restore();
-    }
-    requestAnimationFrame(loop);
-  };
-  render(); requestAnimationFrame(loop);
 })();
 </script>
 <script>
