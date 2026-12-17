@@ -131,6 +131,8 @@
   .cta.card{color:var(--gold);border:1px solid #f4b94280;background:#f4b94214;backdrop-filter:blur(8px)}
   .cta.card:hover{background:#f4b94226;box-shadow:0 10px 40px #f4b94233}
   .cta svg{width:18px;height:18px}
+  .hero-kart summary{list-style:none;cursor:pointer}.hero-kart summary::-webkit-details-marker{display:none}
+  .hero-kart .kart-sec{min-width:220px;right:auto}
   .promo{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:14px;color:var(--dim);padding:8px 14px 8px 8px;border-radius:99px;background:#ffffff08;border:1px solid #ffffff14}
   .promo b{font:700 12px var(--mono);color:#000;background:var(--ok);padding:3px 9px;border-radius:99px}
   .promo strong{color:var(--gold)}
@@ -533,8 +535,7 @@
       <div class="ctas rv d3">
         <a class="cta gold" href="https://t.me/PoseidonBalik">Telegram'dan satın al
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-        <a class="cta card" href="https://www.shopier.com/Poseidonbalik">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4.5" width="16" height="11" rx="2"/><path d="M2 8h16M5 12.5h4"/></svg>Kartla satın al</a>
+        <details class="kart hero-kart"><summary class="cta card"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4.5" width="16" height="11" rx="2"/><path d="M2 8h16M5 12.5h4"/></svg>Kartla satın al</summary><div class="kart-sec"><a href="https://www.shopier.com/Poseidonbalik" target="_blank" rel="noopener">Shopier<b>→</b></a><a href="https://www.sonteklif.com/u/0313931030229207?page=1&amp;t=ilanlar" target="_blank" rel="noopener">Sonteklif<b>→</b></a></div></details>
         <a class="cta line" href="#indir" data-dl>
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3v10M6 9l4 4 4-4M4 17h12"/></svg>İndir (Windows)</a>
       </div>
