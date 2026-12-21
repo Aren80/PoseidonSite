@@ -133,6 +133,8 @@
   .cta svg{width:18px;height:18px}
   .hero-kart summary{list-style:none;cursor:pointer}.hero-kart summary::-webkit-details-marker{display:none}
   .hero-kart .kart-sec{min-width:220px;right:auto}
+  .ust-kart{flex:none}.ust-kart summary{display:block;list-style:none;cursor:pointer}.ust-kart summary::-webkit-details-marker{display:none}
+  .ust-kart .kart-sec{min-width:220px;left:auto}
   .promo{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:14px;color:var(--dim);padding:8px 14px 8px 8px;border-radius:99px;background:#ffffff08;border:1px solid #ffffff14}
   .promo b{font:700 12px var(--mono);color:#000;background:var(--ok);padding:3px 9px;border-radius:99px}
   .promo strong{color:var(--gold)}
@@ -425,6 +427,11 @@
     .ok-board{order:1}.ok-rec{order:2;margin-top:0}.ok-alts{max-height:none}.ok-cd{max-height:none;border-radius:7px}
     .ok-stats div{min-width:0;padding:8px 10px}.ok-stats b{font-size:20px}.ok-stats small{font-size:9.5px;letter-spacing:.08em}}
   /* OKEY:BİT */
+  /* Üst bar: "Satın al" ekran dışına taşmasın */
+  @media (min-width:1281px) and (max-width:1439px){header{gap:20px;padding:0 28px}header nav{gap:2px}header nav button{font-size:13px;padding:8px 9px}.dl-btn{margin:0 4px 0 8px;padding:10px 14px}.buy{padding:11px 18px}}
+  @media (max-width:900px), (max-height:620px){header{gap:10px}.logo small{display:none}.dl-btn{margin:0 0 0 auto;padding:9px 12px}.buy{padding:10px 16px}}
+  @media (max-width:480px){.logo{font-size:15px;gap:8px}}
+  @media (max-width:400px){.logo{font-size:0;gap:0}}
   /* ================= ALT KONTROL ================= */
   .hud{position:fixed;left:44px;right:44px;bottom:26px;z-index:20;display:flex;align-items:center;gap:20px;pointer-events:none}
   .hud > *{pointer-events:auto}
@@ -470,7 +477,7 @@
     .legal{position:static;margin-top:30px}
     .faq ul{max-height:none}
   }
-  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.panel .bot{opacity:1}}
 </style>
 </head>
 <body>
@@ -502,7 +509,7 @@
     <button data-go="9">SSS</button>
   </nav>
   <button class="dl-btn" data-dl><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3v10M6 9l4 4 4-4M4 17h12"/></svg>İndir</button>
-  <a class="buy" href="https://www.shopier.com/Poseidonbalik">Satın al</a>
+  <details class="kart ust-kart" id="ust-kart"><summary class="buy">Satın al</summary><div class="kart-sec"><a href="https://t.me/PoseidonBalik" target="_blank" rel="noopener">Telegram<b>→</b></a><a href="https://www.shopier.com/Poseidonbalik" target="_blank" rel="noopener">Shopier<b>→</b></a><a href="https://www.sonteklif.com/u/0313931030229207?page=1&amp;t=ilanlar" target="_blank" rel="noopener">Sonteklif<b>→</b></a></div></details>
 </header>
 
 <div id="dlm" role="dialog" aria-modal="true" aria-labelledby="dlm-t" hidden>
@@ -517,7 +524,7 @@
     </form>
     <div class="dlm-msg" id="dlm-msg" aria-live="polite"></div>
     <div class="dlm-file"><b>Poseidon-Kurulum.zip</b><span>Windows 10 / 11 · ~60 MB</span></div>
-    <div class="dlm-alt">Key'iniz yok mu? <a href="#fiyatlar" data-close>Satın alın</a> · Key'inizi mi kaybettiniz? <a href="https://t.me/PoseidonDestekBot">@PoseidonDestekBot</a></div>
+    <div class="dlm-alt">Key'iniz yok mu? <a href="#fiyatlar" data-go="7" data-close>Satın alın</a> · Key'inizi mi kaybettiniz? <a href="https://t.me/PoseidonDestekBot">@PoseidonDestekBot</a></div>
   </div>
 </div>
 
@@ -1002,7 +1009,7 @@ const KEY_API = 'https://poseidon-license-api.poseidon-backend.workers.dev/v1/li
   const open = e => { e && e.preventDefault(); last = document.activeElement; m.hidden = false; document.body.classList.add('modal'); say(''); k.classList.remove('bad'); setTimeout(() => k.focus(), 50); };
   const close = () => { m.hidden = true; document.body.classList.remove('modal'); last && last.focus && last.focus({preventScroll:true}); };
   document.querySelectorAll('[data-dl]').forEach(b => b.addEventListener('click', open));
-  m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-close]')) close(); });
+  m.addEventListener('click', e => { if (e.target.closest('[data-go]')) last = null; if (e.target === m || e.target.closest('[data-close]')) close(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) close(); });
   m.addEventListener('wheel', e => e.stopPropagation());
   if (location.hash === '#indir') open();
@@ -1448,5 +1455,14 @@ load(); render();
 }
 </script>
 <!-- OKEY-JS:BİT -->
+<script>
+/* Üst "Satın al" menüsü: dışarı tıklayınca, seçim yapınca ya da Esc ile kapanır */
+(() => {
+  const m = document.getElementById('ust-kart');
+  m.addEventListener('keydown', e => { if (e.key === ' ') e.stopPropagation(); }); /* Boşluk sayfayı ilerletmesin */
+  document.addEventListener('click', e => { if (m.open && (!m.contains(e.target) || e.target.closest('a'))) m.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary').focus(); } });
+})();
+</script>
 </body>
 </html>
