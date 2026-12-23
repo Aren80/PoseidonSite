@@ -413,9 +413,9 @@
   .vnote a{color:var(--gold);font-weight:700}
 
   /* ================= 6 · FİYATLAR ================= */
-  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px;align-items:center}
-  .plan{position:relative;border-radius:24px;padding:30px;background:linear-gradient(180deg,#0a2331,#051720);border:1px solid var(--edge)}
-  .plan.hl{padding:40px 32px;background:linear-gradient(180deg,#22311f00,#0000),linear-gradient(180deg,#1c2e38,#07171f);border:1px solid #f4b942a0;
+  .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px;align-items:stretch}
+  .plan{position:relative;border-radius:24px;padding:24px 22px;background:linear-gradient(180deg,#0a2331,#051720);border:1px solid var(--edge);display:flex;flex-direction:column}
+  .plan.hl{padding:28px 24px;background:linear-gradient(180deg,#22311f00,#0000),linear-gradient(180deg,#1c2e38,#07171f);border:1px solid #f4b942a0;
     box-shadow:0 0 0 1px #f4b94240,0 30px 90px #000c,0 0 90px #f4b94222}
   .plan .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font:700 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#000;background:var(--gold);padding:6px 14px;border-radius:99px;white-space:nowrap;box-shadow:0 0 30px var(--gold-glow)}
   .plan h3{font:700 13px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
@@ -649,7 +649,7 @@
         <a class="cta line" href="#indir" data-dl>
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3v10M6 9l4 4 4-4M4 17h12"/></svg>İndir (Windows)</a>
       </div>
-      <div class="promo rv d4"><b>KAMPANYA</b>Aylık <strong>1.500 TL</strong> · 1 gün ücretsiz deneme</div>
+      <div class="promo rv d4"><b>KAMPANYA</b>Haftalık <strong>500 TL</strong> · 1 gün ücretsiz deneme</div>
     </div>
     <div class="strip rv d4">
       <div><b>3</b><span>bot tek programda</span></div>
@@ -878,11 +878,19 @@
     <h2 class="rv">Paketini <em>seç.</em></h2>
     <div class="plans">
       <div class="plan rv d1">
+        <h3>Haftalık</h3>
+        <div class="pr">500<small>TL</small></div>
+        <div class="was"><em>Başlangıç · geçiş paketi</em></div>
+        <ul><li>Süre<b>7 gün</b></li><li>Bilgisayar<b>1</b></li><li>Modüller<b>Balık + Enerji + Kostüm</b></li></ul>
+        <a class="go" href="https://t.me/PoseidonBalik" style="margin-top:auto">Telegram'dan satın al</a>
+        <a class="alt" href="https://www.shopier.com/Poseidonbalik" target="_blank" rel="noopener">Kartla ödeme için Shopier</a>
+      </div>
+      <div class="plan rv d1">
         <h3>Aylık</h3>
         <div class="pr">1.500<small>TL</small></div>
         <div class="was"><s>2.000 TL</s><em>500 TL indirim</em></div>
         <ul><li>Süre<b>30 gün</b></li><li>Bilgisayar<b>6'ya kadar</b></li><li>Kartla · Shopier<b>1.620 TL</b></li><li>Kartla · Sonteklif<b>1.580 TL</b></li></ul>
-        <details class="kart"><summary class="go">Kartla satın al</summary><div class="kart-sec"><a href="https://www.shopier.com/Poseidonbalik" target="_blank" rel="noopener">Shopier<b>→</b></a><a href="https://www.sonteklif.com/u/0313931030229207?page=1&amp;t=ilanlar" target="_blank" rel="noopener">Sonteklif<b>→</b></a></div></details>
+        <details class="kart" style="margin-top:auto"><summary class="go">Kartla satın al</summary><div class="kart-sec"><a href="https://www.shopier.com/Poseidonbalik" target="_blank" rel="noopener">Shopier<b>→</b></a><a href="https://www.sonteklif.com/u/0313931030229207?page=1&amp;t=ilanlar" target="_blank" rel="noopener">Sonteklif<b>→</b></a></div></details>
         <a class="alt" href="https://t.me/PoseidonBalik">Havale / EFT için Telegram</a>
       </div>
       <div class="plan hl rv d2">
@@ -891,7 +899,7 @@
         <div class="pr">4.000<small>TL</small></div>
         <div class="was"><s>5.500 TL</s><em>1.500 TL indirim</em></div>
         <ul><li>Süre<b>90 gün · ayda ~1.333 TL</b></li><li>Bilgisayar<b>6'ya kadar</b></li><li>Kartla · Shopier<b>4.310 TL</b></li><li>Kartla · Sonteklif<b>4.220 TL</b></li></ul>
-        <details class="kart"><summary class="go">Kartla satın al</summary><div class="kart-sec"><a href="https://www.shopier.com/Poseidonbalik" target="_blank" rel="noopener">Shopier<b>→</b></a><a href="https://www.sonteklif.com/u/0313931030229207?page=1&amp;t=ilanlar" target="_blank" rel="noopener">Sonteklif<b>→</b></a></div></details>
+        <details class="kart" style="margin-top:auto"><summary class="go">Kartla satın al</summary><div class="kart-sec"><a href="https://www.shopier.com/Poseidonbalik" target="_blank" rel="noopener">Shopier<b>→</b></a><a href="https://www.sonteklif.com/u/0313931030229207?page=1&amp;t=ilanlar" target="_blank" rel="noopener">Sonteklif<b>→</b></a></div></details>
         <a class="alt" href="https://t.me/PoseidonBalik">Havale / EFT için Telegram</a>
       </div>
       <div class="plan rv d3">
@@ -899,7 +907,7 @@
         <div class="pr">6.000<small>TL</small></div>
         <div class="was">Bir kere öde, hep kullan</div>
         <ul><li>Süre<b>Süresiz</b></li><li>Bilgisayar<b>1</b></li><li>Kartla<b>6.500 TL</b></li></ul>
-        <a class="go" href="https://www.shopier.com/Poseidonbalik">Kartla satın al</a>
+        <a class="go" href="https://www.shopier.com/Poseidonbalik" style="margin-top:auto">Kartla satın al</a>
         <a class="alt" href="https://t.me/PoseidonBalik">Havale / EFT için Telegram</a>
       </div>
     </div>
@@ -907,7 +915,7 @@
       <div class="perk"><b>1 GÜN</b>Ücretsiz deneme — videomuzdan geldiyseniz yazın<a href="https://t.me/PoseidonBalik">İste →</a></div>
       <div class="perk"><b>+1 HAFTA</b>Getirdiğiniz her arkadaş paket aldığında<a href="https://t.me/PoseidonBalik">Bilgi →</a></div>
     </div>
-    <p class="fine rv d4">Süre, key ilk girildiği an başlar. Fiyatlar havale / EFT içindir; kartla ödemede aradaki fark ödeme kuruluşunun hizmet bedelidir. Sınırsız paket 1 bilgisayar içindir.</p>
+    <p class="fine rv d4">Süre, key ilk girildiği an başlar. Fiyatlar havale / EFT içindir; kartla ödemede aradaki fark ödeme kuruluşunun hizmet bedelidir. Haftalık ve sınırsız paketler 1 bilgisayar içindir.</p>
   </section>
 
   <!-- ================= 7 · NASIL ================= -->
